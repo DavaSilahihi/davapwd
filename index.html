@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Laundry POS</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
+    <style>
+        :root {
+            --bg-canvas: #f5f4f0;
+            --bg-surface: #ffffff;
+            --bg-subtle: #faf9f6;
+            --ink-primary: #1c222b;
+            --ink-secondary: #5c6573;
+            --accent-primary: #1e293b;
+            --accent-primary-hover: #0f172a;
+            --accent-gold: #b48a4a;
+            --accent-gold-light: #d6b278;
+            --accent-gold-soft: rgba(180, 138, 74, 0.16);
+            --border-subtle: #e5e2da;
+            --done-bg: #eef7f1;
+            --done-text: #1f6f43;
+            --warn-bg: #fbf5ea;
+            --warn-text: #9a6b1f;
+            --danger-bg: #fdf1f2;
+            --danger-text: #b4232c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            margin: 0;
+            padding: 18px 14px;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- LOGIN --- */
+        .login-box {
+            max-width: 380px;
+            margin: 34px auto;
+            background: var(--bg-surface);
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 18px 38px -18px rgba(28, 34, 43, 0.16);
+            overflow: hidden;
+        }
+
+        .login-banner {
+            background: linear-gradient(135deg, #16202c 0%, #243244 100%);
+            padding: 20px 22px 18px;
+            color: #f8f7f4;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .login-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--accent-gold-light);
+            background-color: rgba(214, 178, 120, 0.14);
+            border: 1px solid rgba(214, 178, 120, 0.3);
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .login-banner h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #ffffff;
+            font-size: 19px;
+            margin: 0 0 3px 0;
+        }
+
+        .login-banner p {
+            margin: 0;
+            font-size: 12.5px;
+            color: #cbd5e1;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 18px 22px 16px;
+            margin: 0;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink-secondary);
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 10px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            background-color: var(--accent-gold-soft);
+            padding: 3px 6px;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .input-wrap input {
+            padding-left: 44px;
+            padding-right: 54px;
+        }
+
+        .btn-eye {
+            position: absolute;
+            right: 8px;
+            background: transparent;
+            color: var(--ink-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 7px;
+            border-radius: 6px;
+        }
+
+        .btn-eye:hover {
+            background-color: var(--bg-subtle);
+            color: var(--ink-primary);
+        }
+
+        .btn-login {
+            margin-top: 2px;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #fdfcfb;
+            border-radius: 9px;
+            box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.5);
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #273549 0%, #162032 100%);
+        }
+
+        .login-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 22px;
+            background-color: var(--bg-subtle);
+            border-top: 1px solid var(--border-subtle);
+            font-size: 11.5px;
+            color: var(--ink-secondary);
+        }
+
+        .dot-status {
+            font-weight: 600;
+            color: var(--done-text);
+            background-color: var(--done-bg);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        /* --- KARTU UTAMA KASIR --- */
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            padding: 20px 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 16px 36px -18px rgba(28, 34, 43, 0.1);
+        }
+
+        .header-kasir {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-kasir h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0;
+            position: relative;
+            padding-left: 12px;
+        }
+
+        .header-kasir h2::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            bottom: 2px;
+            width: 3px;
+            border-radius: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .sub-header {
+            display: block;
+            font-size: 12px;
+            color: var(--ink-secondary);
+            padding-left: 12px;
+            margin-top: 2px;
+        }
+
+        /* --- FORM INPUT KASIR --- */
+        #formLaundry {
+            display: grid;
+            grid-template-columns: 1.3fr 1.2fr 0.8fr 1fr;
+            gap: 9px 10px;
+            margin-bottom: 14px;
+            padding: 12px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+        }
+
+        #formLaundry button[type="submit"] {
+            grid-column: 1 / -1;
+            background-color: var(--accent-primary);
+            color: #fdfcfb;
+            padding: 9px 14px;
+        }
+
+        #formLaundry button[type="submit"]:hover {
+            background-color: var(--accent-primary-hover);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8.5px 11px;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--ink-primary);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        input::placeholder {
+            color: #9aa2b1;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px var(--accent-gold-soft);
+        }
+
+        /* --- KARTU RINGKASAN ANGKA --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 14px;
+        }
+
+        .stat-card.stat-gold {
+            background: linear-gradient(135deg, #1b2634 0%, #273649 100%);
+            border-color: #1b2634;
+            color: #ffffff;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink-secondary);
+            margin-bottom: 3px;
+        }
+
+        .stat-gold .stat-label {
+            color: var(--accent-gold-light);
+        }
+
+        .stat-value {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        /* --- PENCARIAN & FILTER --- */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .toolbar input {
+            max-width: 260px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-filter {
+            background-color: var(--bg-subtle);
+            color: var(--ink-secondary);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn-filter:hover {
+            color: var(--ink-primary);
+            border-color: #cfc9bc;
+        }
+
+        .btn-filter.active {
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            border-color: var(--accent-primary);
+        }
+
+        /* --- TOMBOL UMUM --- */
+        button {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.16s ease, transform 0.1s ease;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-logout {
+            background-color: transparent;
+            color: var(--ink-secondary);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 12px;
+            font-size: 12.5px;
+            font-weight: 500;
+        }
+
+        .btn-logout:hover {
+            background-color: var(--bg-subtle);
+            color: var(--ink-primary);
+        }
+
+        .error {
+            color: var(--danger-text);
+            background-color: var(--danger-bg);
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 500;
+            text-align: center;
+            margin: 0;
+        }
+
+        .error:empty {
+            display: none;
+        }
+
+        /* --- TABEL TRANSAKSI --- */
+        .table-wrap {
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: var(--accent-primary);
+            color: #f8f7f4;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 9px 10px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 8px 10px;
+            font-size: 12.5px;
+            color: var(--ink-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: middle;
+        }
+
+        td:last-child {
+            white-space: nowrap;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg-subtle);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #f3f0e8;
+        }
+
+        .empty-row {
+            text-align: center;
+            color: var(--ink-secondary);
+            padding: 18px;
+            font-size: 13px;
+        }
+
+        /* --- BADGE STATUS --- */
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-lunas {
+            background-color: var(--done-bg);
+            color: var(--done-text);
+        }
+
+        .badge-belum {
+            background-color: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
+        .badge-selesai {
+            background-color: var(--done-bg);
+            color: var(--done-text);
+        }
+
+        .badge-proses {
+            background-color: var(--warn-bg);
+            color: var(--warn-text);
+        }
+
+        /* --- TOMBOL AKSI TABEL --- */
+        .btn-aksi {
+            padding: 4px 7px;
+            font-size: 11px;
+            margin-right: 3px;
+            border-radius: 6px;
+        }
+
+        .btn-bayar {
+            background-color: #eef3fb;
+            color: #1d4ed8;
+            border: 1px solid rgba(29, 78, 216, 0.2);
+        }
+
+        .btn-bayar:hover {
+            background-color: #dbe7fa;
+        }
+
+        .btn-selesai {
+            background-color: var(--done-bg);
+            color: var(--done-text);
+            border: 1px solid rgba(31, 111, 67, 0.2);
+        }
+
+        .btn-selesai:hover {
+            background-color: #dcf0e4;
+        }
+
+        .btn-struk {
+            background-color: var(--warn-bg);
+            color: var(--warn-text);
+            border: 1px solid rgba(154, 107, 31, 0.25);
+        }
+
+        .btn-struk:hover {
+            background-color: #f5e8cf;
+        }
+
+        .btn-hapus {
+            background-color: var(--danger-bg);
+            color: var(--danger-text);
+            border: 1px solid rgba(180, 35, 44, 0.18);
+            margin-right: 0;
+        }
+
+        .btn-hapus:hover {
+            background-color: #fadfe2;
+        }
+
+        /* --- CETAK STRUK --- */
+        .struk-print {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+
+            .login-box,
+            .container {
+                display: none !important;
+            }
+
+            .struk-print {
+                display: block;
+                width: 280px;
+                margin: 0 auto;
+                font-family: 'Courier New', monospace;
+                font-size: 12px;
+                color: #000000;
+                padding: 12px;
+                border: 1px dashed #333;
+            }
+
+            .struk-print h3 {
+                text-align: center;
+                margin: 0 0 4px 0;
+                font-size: 15px;
+            }
+
+            .struk-print p {
+                margin: 3px 0;
+            }
+
+            .struk-line {
+                border-top: 1px dashed #333;
+                margin: 8px 0;
+            }
+        }
+
+        /* --- RESPONSIVE HP --- */
+        @media (max-width: 720px) {
+            #formLaundry {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .toolbar input {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #formLaundry,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HALAMAN LOGIN -->
+    <div id="halamanLogin" class="login-box">
+        <div class="login-banner">
+            <span class="login-badge">VeloceWash</span>
+            <h2>Masuk Akun</h2>
+            <p>id : admin &amp; password : 12345</p>
+        </div>
+
+        <form id="formLogin" class="login-form">
+            <div class="input-group">
+                <label for="username">ID Pengguna</label>
+                <div class="input-wrap">
+                    <span class="input-icon">ID</span>
+                    <input type="text" id="username" placeholder="Masukkan ID kasir" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <span class="input-icon">PW</span>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                    <button type="button" id="togglePw" class="btn-eye">Lihat</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">Masuk ke Kasir</button>
+            <p id="pesanError" class="error"></p>
+        </form>
+
+        <div class="login-footer">
+            <span>Penyimpanan Lokal Browser</span>
+            <span class="dot-status">Siap</span>
+        </div>
+    </div>
+
+    <!-- HALAMAN KASIR -->
+    <div id="halamanKasir" class="container" style="display: none;">
+        <div class="header-kasir">
+            <div>
+                <h2>VELOCEWASH</h2>
+                <span class="sub-header">Manajemen Cucian &amp; Pembayaran</span>
+            </div>
+            <button id="btnLogout" class="btn-logout">Keluar</button>
+        </div>
+
+        <!-- FORM INPUT TRANSAKSI -->
+        <form id="formLaundry">
+            <input type="text" id="nama" placeholder="Nama Pelanggan..." required>
+
+            <select id="layanan">
+                <option value="6000">Cuci Komplit (Rp 6.000 / kg)</option>
+                <option value="4000">Cuci Kering (Rp 4.000 / kg)</option>
+                <option value="4000">Setrika Saja (Rp 4.000 / kg)</option>
+                <option value="10000">Kilat 1 Hari (Rp 10.000 / kg)</option>
+            </select>
+
+            <input type="number" id="berat" step="0.1" min="0.5" placeholder="Berat (kg), misal: 2.5" required>
+
+            <select id="statusBayar">
+                <option value="Belum Bayar">Status: Belum Bayar</option>
+                <option value="Lunas">Status: Lunas</option>
+            </select>
+
+            <button type="submit">+ Tambah Transaksi</button>
+        </form>
+
+        <!-- RINGKASAN STATISTIK -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Cucian Proses</span>
+                <strong id="statProses" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Cucian Selesai</span>
+                <strong id="statSelesai" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card stat-gold">
+                <span class="stat-label">Pendapatan Lunas</span>
+                <strong id="statOmzet" class="stat-value">Rp 0</strong>
+            </div>
+        </div>
+
+        <!-- PENCARIAN & FILTER -->
+        <div class="toolbar">
+            <input type="text" id="cariNama" placeholder="Cari nama pelanggan...">
+            <div class="filter-group">
+                <button type="button" class="btn-filter active" data-filter="Semua">Semua</button>
+                <button type="button" class="btn-filter" data-filter="Proses">Proses</button>
+                <button type="button" class="btn-filter" data-filter="Selesai">Selesai</button>
+                <button type="button" class="btn-filter" data-filter="Belum Bayar">Belum Bayar</button>
+            </div>
+        </div>
+
+        <!-- TABEL TRANSAKSI -->
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pelanggan</th>
+                        <th>Layanan</th>
+                        <th>Berat</th>
+                        <th>Total</th>
+                        <th>Bayar</th>
+                        <th>Cucian</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="daftarTransaksi"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- AREA STRUK CETAK -->
+    <div id="areaStruk" class="struk-print"></div>
+
+    <script>
+        // --- PENGATURAN AKUN LOGIN ---
+        const ID_BENAR = "admin";
+        const PW_BENAR = "12345";
+
+        const halamanLogin = document.getElementById('halamanLogin');
+        const halamanKasir = document.getElementById('halamanKasir');
+        const formLogin = document.getElementById('formLogin');
+        const pesanError = document.getElementById('pesanError');
+        const btnLogout = document.getElementById('btnLogout');
+        const togglePw = document.getElementById('togglePw');
+        const inputPassword = document.getElementById('password');
+
+        togglePw.addEventListener('click', function () {
+            if (inputPassword.type === 'password') {
+                inputPassword.type = 'text';
+                togglePw.textContent = 'Tutup';
+            } else {
+                inputPassword.type = 'password';
+                togglePw.textContent = 'Lihat';
+            }
+        });
+
+        function cekStatusLogin() {
+            if (sessionStorage.getItem('sudahLogin') === 'true') {
+                halamanLogin.style.display = 'none';
+                halamanKasir.style.display = 'block';
+            } else {
+                halamanLogin.style.display = 'block';
+                halamanKasir.style.display = 'none';
+            }
+        }
+
+        formLogin.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const inputId = document.getElementById('username').value.trim();
+            const inputPw = inputPassword.value;
+
+            if (inputId === ID_BENAR && inputPw === PW_BENAR) {
+                sessionStorage.setItem('sudahLogin', 'true');
+                pesanError.textContent = '';
+                formLogin.reset();
+                inputPassword.type = 'password';
+                togglePw.textContent = 'Lihat';
+                cekStatusLogin();
+            } else {
+                pesanError.textContent = 'ID atau Password salah!';
+            }
+        });
+
+        btnLogout.addEventListener('click', function () {
+            sessionStorage.removeItem('sudahLogin');
+            cekStatusLogin();
+        });
+
+        // --- LOGIKA APLIKASI LAUNDRY ---
+        const form = document.getElementById('formLaundry');
+        const daftarTransaksi = document.getElementById('daftarTransaksi');
+        const cariNama = document.getElementById('cariNama');
+        const tombolFilter = document.querySelectorAll('.btn-filter');
+        const areaStruk = document.getElementById('areaStruk');
+
+        let dataLaundry = JSON.parse(localStorage.getItem('dataLaundry')) || [];
+        let filterAktif = 'Semua';
+
+        function updateStatistik() {
+            const jumlahProses = dataLaundry.filter(item => item.status === 'Proses').length;
+            const jumlahSelesai = dataLaundry.filter(item => item.status === 'Selesai').length;
+            const totalOmzet = dataLaundry
+                .filter(item => item.bayar === 'Lunas')
+                .reduce((acc, item) => acc + item.total, 0);
+
+            document.getElementById('statProses').textContent = jumlahProses;
+            document.getElementById('statSelesai').textContent = jumlahSelesai;
+            document.getElementById('statOmzet').textContent = 'Rp ' + totalOmzet.toLocaleString('id-ID');
+        }
+
+        function tampilkanData() {
+            updateStatistik();
+            daftarTransaksi.innerHTML = '';
+
+            const kataKunci = cariNama.value.toLowerCase().trim();
+
+            const dataTersaring = dataLaundry
+                .map((item, index) => ({ ...item, indexAsli: index }))
+                .filter(item => {
+                    const cocokNama = item.nama.toLowerCase().includes(kataKunci);
+                    if (!cocokNama) return false;
+
+                    if (filterAktif === 'Proses') return item.status === 'Proses';
+                    if (filterAktif === 'Selesai') return item.status === 'Selesai';
+                    if (filterAktif === 'Belum Bayar') return item.bayar === 'Belum Bayar';
+                    return true;
+                });
+
+            if (dataTersaring.length === 0) {
+                daftarTransaksi.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty-row">Belum ada data transaksi yang sesuai.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            dataTersaring.forEach(item => {
+                const badgeBayar = item.bayar === 'Lunas'
+                    ? `<span class="badge badge-lunas">Lunas</span>`
+                    : `<span class="badge badge-belum">Belum Bayar</span>`;
+
+                const badgeCucian = item.status === 'Selesai'
+                    ? `<span class="badge badge-selesai">Selesai</span>`
+                    : `<span class="badge badge-proses">Proses</span>`;
+
+                const tombolBayar = item.bayar !== 'Lunas'
+                    ? `<button class="btn-aksi btn-bayar" onclick="lunasi(${item.indexAsli})">Lunas</button>`
+                    : '';
+
+                const tombolSelesai = item.status !== 'Selesai'
+                    ? `<button class="btn-aksi btn-selesai" onclick="ubahStatus(${item.indexAsli})">Selesai</button>`
+                    : '';
+
+                const baris = document.createElement('tr');
+                baris.innerHTML = `
+                    <td><strong>${item.nama}</strong><br><small style="color:#6b7280">${item.tanggal || ''}</small></td>
+                    <td>${item.layananText}</td>
+                    <td>${item.berat} kg</td>
+                    <td><strong>Rp ${item.total.toLocaleString('id-ID')}</strong></td>
+                    <td>${badgeBayar}</td>
+                    <td>${badgeCucian}</td>
+                    <td>
+                        ${tombolBayar}
+                        ${tombolSelesai}
+                        <button class="btn-aksi btn-struk" onclick="cetakStruk(${item.indexAsli})">Struk</button>
+                        <button class="btn-aksi btn-hapus" onclick="hapusData(${item.indexAsli})">Hapus</button>
+                    </td>
+                `;
+                daftarTransaksi.appendChild(baris);
+            });
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const nama = document.getElementById('nama').value.trim();
+            const selectLayanan = document.getElementById('layanan');
+            const hargaPerKg = parseInt(selectLayanan.value);
+            const layananText = selectLayanan.options[selectLayanan.selectedIndex].text.split(' (')[0];
+            const berat = parseFloat(document.getElementById('berat').value);
+            const bayar = document.getElementById('statusBayar').value;
+            const total = Math.round(hargaPerKg * berat);
+            const tanggal = new Date().toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+
+            dataLaundry.unshift({
+                nama,
+                layananText,
+                berat,
+                total,
+                bayar,
+                status: 'Proses',
+                tanggal
+            });
+
+            simpanDanRender();
+            form.reset();
+        });
+
+        function lunasi(index) {
+            dataLaundry[index].bayar = 'Lunas';
+            simpanDanRender();
+        }
+
+        function ubahStatus(index) {
+            dataLaundry[index].status = 'Selesai';
+            simpanDanRender();
+        }
+
+        function hapusData(index) {
+            dataLaundry.splice(index, 1);
+            simpanDanRender();
+        }
+
+        function cetakStruk(index) {
+            const item = dataLaundry[index];
+            areaStruk.innerHTML = `
+                <h3>LAUNDRY POS</h3>
+                <p style="text-align:center;">Struk Bukti Transaksi</p>
+                <div class="struk-line"></div>
+                <p>Tanggal  : ${item.tanggal || '-'}</p>
+                <p>Pelanggan: ${item.nama}</p>
+                <p>Layanan  : ${item.layananText}</p>
+                <p>Berat    : ${item.berat} kg</p>
+                <div class="struk-line"></div>
+                <p><strong>TOTAL    : Rp ${item.total.toLocaleString('id-ID')}</strong></p>
+                <p>Bayar    : ${item.bayar}</p>
+                <p>Cucian   : ${item.status}</p>
+                <div class="struk-line"></div>
+                <p style="text-align:center;">Terima kasih atas kepercayaan Anda</p>
+            `;
+            window.print();
+        }
+
+        cariNama.addEventListener('input', tampilkanData);
+
+        tombolFilter.forEach(btn => {
+            btn.addEventListener('click', function () {
+                tombolFilter.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                filterAktif = this.dataset.filter;
+                tampilkanData();
+            });
+        });
+
+        function simpanDanRender() {
+            localStorage.setItem('dataLaundry', JSON.stringify(dataLaundry));
+            tampilkanData();
+        }
+
+        cekStatusLogin();
+        tampilkanData();
+    </script>
+</body>
+</html>
